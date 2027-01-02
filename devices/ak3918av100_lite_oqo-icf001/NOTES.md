@@ -37,22 +37,17 @@ id. The driver and the tuning therefore carry the mis4001 names
   confirmed on hardware by eye. The board DTS describes the pair as
   standard `gpio-leds`. The EVB's vendor `leds` node stays disabled, because
   the OpenIPC kernel has no driver for that binding. The kernel fragment
-  enables `CONFIG_LEDS_GPIO` with the heartbeat trigger. `S99oqo-leds` in the
-  overlay checks the state once per second. It takes the pair over at its
-  first real state. Both triggers go to `none`, and afterwards the script
-  changes only brightness.
-  - Blue heartbeat: `wlan0` does not exist and uptime is under 30 s. This
-    state covers boot, while the driver may still load.
-  - Red slow blink, 4 s period, 2 s on / 2 s off: there is no carrier. No
-    carrier means no association or a missing `wlan0` after the grace
-    period. The usual causes are wrong credentials, an expired onboarding AP
-    or no radio.
+  enables `CONFIG_LEDS_GPIO` with the heartbeat trigger, and `hald` takes the
+  pair over early in the boot (`gpio.conf`). `fw_setenv led_disabled 1` and a
+  reboot keep both dark.
+  - Blue heartbeat: boot, until the camera has a link.
+  - Red slow blink, 4 s period, 2 s on / 2 s off: there is no link. The usual
+    causes are wrong credentials, an expired onboarding AP or no radio.
   - Blue blink, 2 s period: the camera is associated but waits for DHCP.
-  - Blue solid: `wlan0` has an IPv4 address.
-  - Red and blue alternate every second while the onboarding setup AP is up.
-    The script detects the AP by `/var/run/wlanap/state`. Any interface can
-    serve the AP (`wlan1` in concurrent mode), and `S41wlanap` removes the
-    file when the AP stops.
+  - Blue solid: the camera has an IPv4 address.
+  - Blue double blink: the onboarding setup AP is up.
+  - Blue flashes while the reset button is held: short ones from 5 s (let go to
+    reboot), fast pairs from 15 s (let go for a factory reset).
 - **Hostname**: not pinned. `customizer.sh` sets `sensor=mis4001`, and the
   loader env has `soc=ak3918av100`. `S31hostname` therefore names the camera
   `ak3918av100-mis4001`. Majestic serves mDNS as `<name>.local` and
@@ -98,8 +93,8 @@ Boot, microSD, Wi-Fi 2.4 and 5 GHz, WebUI and onboarding. Video modes: 1080p
 and 1440p main, and 1080p + sub + JPEG. The 2-D picture is fixed
 (OpenIPC/firmware#3242; OpenIPC/firmware#3185 closed). OSD text renders on
 the main and sub streams and in `/image.jpg`; the on/off toggle was checked.
-The real LED path works: `S99oqo-leds` sets both triggers to `none` and
-shows solid blue with an IPv4 address on `wlan0` (2027-01-02).
+The LED pins and the solid blue with an IPv4 address on `wlan0` were checked
+with the script `hald` replaced (2027-01-02); the same through `hald` was not.
 
 Night mode: the IR-cut filter clicks, and it moves the right way on pins
 58/66. In night mode the reflection on the lens disappears, because the

@@ -28,11 +28,11 @@ Up and down are swapped compared with `t21_lite_wansview-q5-1080p`, hence `ptz_i
 
 #### Status LED
 
-One two-colour LED, both colours active low: blue on GPIO 73, red on GPIO 72. `S39leds` shows red until `wlan0` is connected and has an address, then blue, and red again if the connection is lost. To keep it dark:
+One two-colour LED, both colours active low: blue on GPIO 73, red on GPIO 72. `hald` shows red until the camera has a link and an address, then blue, and red again if the connection is lost (`gpio.conf`). To keep it dark:
 
 ```
 fw_setenv led_disabled 1
-/etc/init.d/S39leds restart
+/etc/init.d/S31hald restart
 ```
 
 
