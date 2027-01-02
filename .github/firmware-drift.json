@@ -805,6 +805,7 @@
     "BR2_PACKAGE_PHP": "upstream Buildroot; the PHP webui profiles",
     "BR2_PACKAGE_PHP_EXT_ZIP": "sub-option of PHP",
     "BR2_PACKAGE_RCJOYSTICK": "FPV RC input",
+    "BR2_PACKAGE_HALD": "OpenIPC/firmware#3515: no firmware board has a button or a status LED in a gpio.conf (the package is in its NOT_BUILT), so only builder profiles that do enable it",
     "BR2_PACKAGE_RESET_BUTTON": "OpenIPC/firmware#2754: no firmware board names a button in a gpio.conf (the package is in its NOT_BUILT), so only builder profiles that do enable it",
     "BR2_PACKAGE_RTL8192EU_OPENIPC": "wifi driver for specific retail models",
     "BR2_PACKAGE_RTL8733BU_OPENIPC": "wifi driver for FPV adapters and specific retail models",
